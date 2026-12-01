@@ -8,8 +8,8 @@ export default function Login() {
     <form onSubmit={go} className="mx-auto max-w-sm space-y-3 py-6">
       <h1 className="text-lg font-semibold">Log in</h1>
       {state?.reset && <p className="rounded bg-green-50 p-2 text-sm text-green-700">Password changed. Log in with your new password.</p>}
-      <input className="input" required placeholder="Phone or email" value={f.identifier} onChange={(e) => setF({ ...f, identifier: e.target.value })} />
-      <input className="input" required type="password" placeholder="Password" value={f.password} onChange={(e) => setF({ ...f, password: e.target.value })} />
+      <input className="input" required autoComplete="username" placeholder="Phone or email" value={f.identifier} onChange={(e) => setF({ ...f, identifier: e.target.value })} />
+      <input className="input" required type="password" autoComplete="current-password" placeholder="Password" value={f.password} onChange={(e) => setF({ ...f, password: e.target.value })} />
       {err && <p className="text-sm text-red-600">{err}</p>}
       <button className="btn w-full" disabled={busy}>Log in</button>
       <p className="text-center text-sm"><Link className="text-brand underline" to="/forgot-password">Forgot password?</Link></p>
