@@ -1,6 +1,6 @@
 # Space Mart
 
-- `api/` Node/Express/MongoDB backend (see api/README.md, api/docs/ROUTES.md, api/DEPLOY.md)
+- `api/` Node/Express/MongoDB backend (see api/README.md)
 - `web/` React (Vite) + Tailwind storefront PWA (see web/README.md)
 
 Local run: start the API (`cd api && npm install && cp .env.example .env && npm run seed && npm run dev`), then the web app (`cd web && npm install && npm run dev`). The web dev server proxies /api to localhost:5000.
