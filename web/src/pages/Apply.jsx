@@ -50,7 +50,7 @@ export default function Apply() {
       <div><p className="mb-1 text-sm font-medium">Business document (optional)</p><ImageUploader purpose="document" max={2} accept="image/jpeg,image/png,image/webp,application/pdf" value={docs('business')} onChange={(u) => setDocs('business', u)} /></div>
       {err && <p className="text-sm text-red-600">{err}</p>}
       <button className="btn w-full" disabled={busy}>{busy ? 'Submitting…' : 'Submit application'}</button>
-      <p className="text-xs text-gray-500">Your ID is stored privately and only reviewed by Space Mart staff.</p>
+      <p className="text-xs text-gray-500">Your ID is stored and saved privately based on our policy for security and only reviewed by Space Mart staff.</p>
     </form>
   );
 }
