@@ -9,7 +9,7 @@ const apage = (p) => lazy(() => import(`./pages/admin/${p}.jsx`));
 const AdminLayout = apage('AdminLayout'), AOverview = apage('Overview'), AApplications = apage('Applications'), AProducts = apage('Products'), AShops = apage('Shops'), ADisputes = apage('Disputes'), ACategories = apage('Categories'),
   AOrders = apage('Orders'), ARiders = apage('Riders'), APayouts = apage('Payouts'), ACoupons = apage('Coupons'), ASettings = apage('Settings'), AUsers = apage('Users'), AAudit = apage('Audit');
 const Home = page('Home'), Catalog = page('Catalog'), Product = page('Product'), Cart = page('Cart'), Checkout = page('Checkout'),
-  Orders = page('Orders'), OrderDetail = page('OrderDetail'), Addresses = page('Addresses'), Apply = page('Apply'), Forgot = page('Forgot'), Shop = page('Shop'), Wishlist = page('Wishlist'), Login = page('Login'), Register = page('Register');
+  Orders = page('Orders'), OrderDetail = page('OrderDetail'), Addresses = page('Addresses'), Apply = page('Apply'), Forgot = page('Forgot'), Shop = page('Shop'), Wishlist = page('Wishlist'), Login = page('Login'), Register = page('Register'), Password = page('Password');
 function Private({ children }) {
   const { user, ready } = useAuth(), loc = useLocation();
   if (!ready) return <p className="p-6 text-center text-sm text-gray-500">Loading…</p>;
@@ -30,6 +30,7 @@ export default function App() {
           <Route path="/orders" element={<Private><Orders /></Private>} />
           <Route path="/orders/:ref" element={<Private><OrderDetail /></Private>} />
           <Route path="/addresses" element={<Private><Addresses /></Private>} />
+          <Route path="/account/password" element={<Private><Password /></Private>} />
           <Route path="/wishlist" element={<Private><Wishlist /></Private>} />
           <Route path="/sell" element={<Private><Apply /></Private>} />
           <Route path="/vendor" element={<Private><VendorLayout /></Private>}>

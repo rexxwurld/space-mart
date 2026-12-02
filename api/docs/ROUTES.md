@@ -12,6 +12,7 @@ Roles: **P** public, **U** any logged-in user, **B** buyer, **V** vendor, **M** 
 | GET | /auth/me | U | |
 | POST | /auth/forgot-password | P | identifier; always 200; code sent by email/WhatsApp link (`devToken` returned outside production) |
 | POST | /auth/reset-password | P | token, password; logs out all sessions |
+| POST | /auth/change-password | U | currentPassword, newPassword (min 8); logs out all other sessions, returns a new {token, refreshToken, user} |
 
 ## Uploads and applications
 | POST | /uploads/sign | U (vendors/applicants) | purpose: product / shop / document -> Cloudinary signed params |

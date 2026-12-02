@@ -50,7 +50,7 @@ router.get('/verify/:ref', wrap(async (req, res) => {
 router.get('/', wrap(async (req, res) => res.json(await Order.find({ buyer: req.user.id, status: { $ne: 'cancelled' } }).sort('-createdAt').limit(50))));
 router.get('/:ref', wrap(async (req, res) => {
   const o = await Order.findOne({ orderNumber: req.params.ref, buyer: req.user.id }); if (!o) throw httpError(404, 'Not found');
-  res.json({ order: o, subOrders: await SubOrder.find({ order: o._id }).populate('shop', 'name slug').select('-commissionAmount -vendorEarnings -payout -delivery') });
+  res.json({ order: o, subOrders: await SubOrder.find({ order: o._id }).populate('shop', 'name slug').select('-commissionAmount -vendorEarnings -payout -delivery -history.by -trackingNotes.by') });
 }));
 router.post('/suborders/:id/confirm-receipt', wrap(async (req, res) => {
   const so = await SubOrder.findById(req.params.id).populate('order', 'buyer');

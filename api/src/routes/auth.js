@@ -62,4 +62,13 @@ router.post('/reset-password', wrap(async (req, res) => {
   user.passwordHash = await bcrypt.hash(b.password, 12); user.passwordReset = undefined; user.refreshTokens = []; // log out everywhere
   await user.save(); res.json({ ok: true });
 }));
+// Logged-in password change: needs the current password, signs out every other device, and returns a fresh session for this one.
+router.post('/change-password', authenticate, wrap(async (req, res) => {
+  const b = z.object({ currentPassword: z.string().min(1), newPassword: pw }).parse(req.body);
+  const user = await User.findById(req.user.id);
+  if (!(await bcrypt.compare(b.currentPassword, user.passwordHash))) return res.status(400).json({ error: 'Current password is wrong' });
+  if (b.currentPassword === b.newPassword) return res.status(400).json({ error: 'Choose a password different from the current one' });
+  user.passwordHash = await bcrypt.hash(b.newPassword, 12); user.passwordReset = undefined; user.refreshTokens = [];
+  res.json(await issue(user)); // saves the user
+}));
 module.exports = router;

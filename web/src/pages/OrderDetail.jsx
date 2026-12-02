@@ -5,6 +5,7 @@ import { useCart } from '../cart';
 import { naira, statusLabel } from '../format';
 import ReviewForm from '../components/ReviewForm';
 import DisputeForm from '../components/DisputeForm';
+import TrackingTimeline from '../components/TrackingTimeline';
 export default function OrderDetail() {
   const { ref } = useParams(), { reload } = useCart();
   const [d, setD] = useState(null), [err, setErr] = useState(''), [note, setNote] = useState(''), [open, setOpen] = useState(null); // open: "review:<sub>:<product>" or "dispute:<sub>"
@@ -37,6 +38,7 @@ export default function OrderDetail() {
                   {open === key && <ReviewForm subOrderId={sid} productId={String(i.product)} onDone={done} />}
                 </li>);
             })}</ul>
+            <TrackingTimeline sub={s} />
             {s.status === 'delivered' && open !== `dispute:${sid}` && (
               <div className="space-y-2"><button className="btn w-full" onClick={() => confirm(sid)}>I received this order</button>
                 <button className="w-full text-xs text-gray-600 underline" onClick={() => setOpen(`dispute:${sid}`)}>Return or report a problem</button></div>)}

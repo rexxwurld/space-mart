@@ -19,7 +19,7 @@ export default function Layout({ children }) {
   }, [open]);
 
   const links = user
-    ? [['/orders', 'Orders'], ['/wishlist', 'Saved'], ['/addresses', 'Addresses'],
+    ? [['/orders', 'Orders'], ['/wishlist', 'Saved'], ['/addresses', 'Addresses'], ['/account/password', 'Password'],
       user.role === 'vendor' ? ['/vendor', 'My shop'] : ADMIN.includes(user.role) ? ['/admin', 'Admin'] : user.role === 'buyer' ? ['/sell', 'Sell'] : null].filter(Boolean)
     : [['/login', 'Log in']];
 
