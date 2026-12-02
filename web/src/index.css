@@ -4,3 +4,6 @@
   .btn-ghost { @apply inline-flex items-center justify-center rounded-lg border border-gray-300 bg-white px-4 py-2.5 text-sm font-semibold text-gray-700; }
   .input { @apply w-full rounded-lg border border-gray-300 bg-white px-3 py-2.5 text-sm outline-none focus:border-brand; }
 }
+@layer base {
+  textarea { resize: none; }
+}
