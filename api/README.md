@@ -2,7 +2,6 @@
 
 Node 20+, Express, MongoDB (Mongoose), Zod, JWT + rotating refresh tokens, Paystack, Cloudinary (signed direct uploads).
 
-The original brief is in [docs/PROMPT.md](docs/PROMPT.md), the agreed structure in [docs/PROPOSAL.md](docs/PROPOSAL.md), and what is built vs. still to do in [docs/STATUS.md](docs/STATUS.md).
 
 ## Run locally
 ```bash
